@@ -662,7 +662,7 @@ $$
 \mathbb{I}\{\hat{D}^{(i)}_{\text{null}} \ge \hat{D}\}
 \right).
 $$
-The level-$\alpha$ test rejects $H_0$ when $\hat{p}\le\alpha$, that is, when $\hat{D}$ exceeds the $(1-\alpha)$ quantile $Q_{\text{null}}(1-\alpha)$ of the null distances. The observed distance is thus assessed against the null distances rather than against zero, allowing for the network's prediction error without requiring its predictions to be unbiased or accurate for individual plots.
+The level-$\alpha$ test rejects $H_0$ when $\hat{p}\le\alpha$, that is, when fewer than $\lfloor\alpha(m+1)\rfloor$ of the null distances reach $\hat{D}$. The observed distance is thus assessed against the null distances rather than against zero, allowing for the network's prediction error without requiring its predictions to be unbiased or accurate for individual plots.
 
 The lineup protocol is a special case of this test. When $\alpha=1/(m+1)$, rejection requires
 $$
@@ -727,7 +727,7 @@ $$
 &\le \alpha.
 \end{aligned}
 $$
-The second equality holds because $K$ takes integer values, so $\Pr(K\le x)=\Pr(K\le\lfloor x\rfloor)$. The third follows from the conditional uniform distribution of $K$. The final inequality follows from $\lfloor x\rfloor\le x$. Taking expectations with respect to the distribution of $C$ under $H_0$ gives
+The first equality holds because $K$ takes integer values, so $\Pr(K\le x)=\Pr(K\le\lfloor x\rfloor)$. The second follows from the conditional uniform distribution of $K$. The final inequality follows from $\lfloor x\rfloor\le x$. Taking expectations with respect to the distribution of $C$ under $H_0$ gives
 $$
 \Pr(\hat{p}\le\alpha\mid H_0)
 \le\frac{\lfloor\alpha(m+1)\rfloor}{m+1}
@@ -736,13 +736,13 @@ $$
 If the $m+1$ predicted distances are almost surely distinct, then $\hat{p}=K/(m+1)$, so the first inequality is an equality.
 \end{proof}
 
-The test therefore provides finite-sample Type I error control, with attainable $p$-values in increments of $1/(m+1)$. For $m=19$, the smallest attainable $p$-value is $1/20=0.05$, corresponding to the lineup decision rule. When the predicted distances are almost surely distinct, the test attains the corresponding attainable significance levels. Ties can make the test conservative but do not invalidate the guarantee.
+The test therefore provides finite-sample Type I error control, with attainable $p$-values in increments of $1/(m+1)$. For $m=19$, the smallest attainable $p$-value is $1/20=0.05$, corresponding to the lineup decision rule. When the predicted distances are almost surely distinct, the test attains each of these levels exactly. Ties can make the test conservative but do not invalidate the guarantee.
 
 The validity of the test follows from the rotation-based exchangeability argument, not from the predictive accuracy of the network. Any fixed scoring function applied consistently to the observed and null plots yields the same finite-sample guarantee. The choice of scoring function instead affects power. A network that ranks departures from the null more effectively can better distinguish an observed plot from its null counterparts. 
 
 ## Bootstrap variability {#sec-bootstrap}
 
-Refitting the model on resampled data provides a complementary view of the variability of the same statistic. For each of the $n_{\text{boot}}$ case-resampling bootstrap samples, we refit the model, render a residual plot, and predict its distance. Each refitted model also has its own null distribution, from which a $p$-value is calculated. The proportion of bootstrap samples in which the test rejects the null hypothesis estimates how often the model would be judged misspecified under repeated sampling. This procedure is computationally expensive, requiring $n_{\text{boot}}(m+1)$ residual plots in total, as each refit contributes one observed plot and $m$ null plots. In practice, each refitted model can instead be compared against the null plots generated from the original model, reducing the total to $n_{\text{boot}}$ residual plots.
+Refitting the model on resampled data provides a complementary view of the variability of the predicted distance. For each of the $n_{\text{boot}}$ case-resampling bootstrap samples, we refit the model, render a residual plot, and predict its distance. Each refitted model also has its own null distribution, from which a $p$-value is calculated. The proportion of bootstrap samples in which the test rejects the null hypothesis estimates how often the model would be judged misspecified under repeated sampling. This procedure is computationally expensive, requiring $n_{\text{boot}}(m+1)$ residual plots in total, as each refit contributes one observed plot and $m$ null plots. In practice, each refitted model can instead be compared against the null plots generated from the original model, reducing the total to $n_{\text{boot}}$ residual plots. This shortcut departs from the construction of Section \ref{sec-test-rotation}, since the bootstrap residuals are not rotations of the same residual vector as these null plots, so the exchangeability underlying Proposition \ref{prop:level} no longer holds exactly and the resulting rejection proportion should be read as a descriptive summary of variability rather than a collection of exact tests.
 
 # Results {#sec-results}
 
