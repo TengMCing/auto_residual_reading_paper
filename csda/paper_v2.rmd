@@ -73,6 +73,12 @@ header-includes:
   - \usepackage{amsthm}
   - \usepackage{float}
   - \usepackage{booktabs}
+  - \renewcommand{\topfraction}{0.9}
+  - \renewcommand{\bottomfraction}{0.6}
+  - \renewcommand{\textfraction}{0.07}
+  - \renewcommand{\floatpagefraction}{0.85}
+  - \setcounter{topnumber}{3}
+  - \setcounter{totalnumber}{4}
   - \newtheorem{proposition}{Proposition}
 
 bibliography: bibliography.bib
@@ -192,7 +198,7 @@ Consider Figure \ref{fig:false-finding}, which shows a residual plot in which th
 
 Reading residual plots is typically accompanied by a suite of conventional tests. Here, we might use the Breusch--Pagan test, which appears to confirm that interpretation, rejecting the null hypothesis at the 5\% level ($p = 0.046$). However, the model is correctly specified. The apparent pattern arises from a skewed distribution of the predictors rather than a violation of the model assumptions [@li2024plot]. In this case, visual inspection and formal testing agree, yet both lead to a false conclusion. More generally, interpreting residual plots is challenging because it depends on human judgement, which can vary between analysts.
 
-```{r false-finding, fig.pos = "!h", fig.width = 4, fig.height = 4*4/5, fig.cap="An example residuals versus fitted values plot (red line indicates 0 corresponds to the x-intercept, i.e. $y=0$). The vertical spread of the data points varies with the fitted values. This often indicates the existence of heteroskedasticity, however, here the result is due to skewed distribution of the predictors rather than heteroskedasticity. The Breusch-Pagan test rejects this residual plot at 5\\% significance level ($p\\text{-value} = 0.046$).", out.width = "50%"}
+```{r false-finding, fig.pos = "!htbp", fig.width = 4, fig.height = 4*4/5, fig.cap="An example residuals versus fitted values plot (red line indicates 0 corresponds to the x-intercept, i.e. $y=0$). The vertical spread of the data points varies with the fitted values. This often indicates the existence of heteroskedasticity, however, here the result is due to skewed distribution of the predictors rather than heteroskedasticity. The Breusch--Pagan test rejects this residual plot at 5\\% significance level ($p\\text{-value} = 0.046$).", out.width = "50%"}
 set.seed(452)
 ori_x <- rand_lognormal()
 mod <- heter_model(b = 0, x = closed_form(~-ori_x))
@@ -208,7 +214,7 @@ ori_dat %>%
 
 <!-- DC TODO: This lineup should be the heteroskedatic pattern, to reinforce that the lineup would solve the incorrect interpretation -->
 
-```{r ex-lineup, fig.height = 6/4, fig.pos = "!h", fig.cap="An example lineup embedding the observed residual plot among four null plots. In practice, lineups typically include 19 null plots, but a reduced set is shown here for presentation purposes. The null plots are generated via residual rotation to ensure consistency with $H_0$. Observers who have not previously seen the lineup are asked to identify the plot that appears most different. Under $H_0$ that the regression model is correctly specified, the observed residual plot should be indistinguishable from the null plots, yielding a selection probability of 0.2. A small $p$-value arises when a substantial proportion of observers select the observed residual plot (shown at position 2, exhibiting non-linearity)."}
+```{r ex-lineup, fig.height = 6/4, fig.pos = "!htbp", fig.cap="An example lineup embedding the observed residual plot among four null plots. In practice, lineups typically include 19 null plots, but a reduced set is shown here for presentation purposes. The null plots are generated via residual rotation to ensure consistency with $H_0$. Observers who have not previously seen the lineup are asked to identify the plot that appears most different. Under $H_0$ that the regression model is correctly specified, the observed residual plot should be indistinguishable from the null plots, yielding a selection probability of 0.2. A small $p$-value arises when a substantial proportion of observers select the observed residual plot (shown at position 2, exhibiting non-linearity)."}
 set.seed(455)
 mod <- poly_model()
 ori_dat <- mod$gen_lineup(300, k = 5)
@@ -347,7 +353,7 @@ linearly rescales $\boldsymbol{x}$ so that its minimum and maximum entries, $x_{
 
 The fitted model regresses $\boldsymbol{y}$ on $\boldsymbol{x}_1$, and includes $\boldsymbol{x}_2$ when $\beta_1 \neq 0$. The departure from the fitted model arises from features of the data-generating process that the regression fails to capture. When $\beta_2 \neq 0$, the polynomial terms are omitted, introducing curvature into the residuals. Its shape is determined by $j$, since $\mathrm{He}_j$ has $j-1$ turning points (Figure \ref{fig:diff-abc}A). The multiplier $\boldsymbol{k}$ makes the error variance a quadratic function of the linear predictor, with $a$ determining where the variance is smallest (Figure \ref{fig:diff-abc}B) and $b$ controlling its strength (Figure \ref{fig:diff-abc}C). When $a$ is near $-1$, the resulting pattern resembles the left-pointing triangle in Figure \ref{fig:false-finding}, while values near $1$ produce its mirror image. The errors and predictors are drawn from discrete, uniform, normal, or lognormal distributions, with scale parameters $\sigma_\varepsilon$, $\sigma_{x_1}$ and $\sigma_{x_2}$ (Figures \ref{fig:diff-abc}D and E). The factors listed in Table \ref{tab:factor} are crossed, so the training samples cover every combination of the discrete factors, with the continuous factors sampled from their domains. Figure \ref{fig:diff-def} illustrates several such combinations.
 
-```{r diff-abc, fig.pos="!h", fig.width=8/5*9, fig.height=6, fig.cap = "Non-linearity, heteroskedasticity and non-normality forms generated for the synthetic data simulation. Panel (A) shows the 17 shapes produced as the order $j$ of the Hermite polynomial increases. Panel (B) shows the variance patterns produced as the constant $a$ varies from $-1$ to $1$, with the left and right triangles at the extremes. Panel (C) varies the variance multiplier $b$ with $a$ held at zero, from $b = 0$, where the error variance is constant, to $b = 100$. Panel (D) shows the four error distributions, discrete, lognormal, normal and uniform. Panel (E) holds the model fixed and varies only the predictor distribution. The settings are chosen to make each pattern visible, with a small error standard deviation of 0.05 in panel (A) and a large variance multiplier of $b = 100$ in panels (B). The training and test samples carry far more noise than these illustrations, so the same departures are correspondingly harder to see there."}
+```{r diff-abc, fig.pos = "!htbp", fig.width=8/5*9, fig.height=6, fig.cap = "Non-linearity, heteroskedasticity and non-normality forms generated for the synthetic data simulation. Panel (A) shows the 17 shapes produced as the order $j$ of the Hermite polynomial increases. Panel (B) shows the variance patterns produced as the constant $a$ varies from $-1$ to $1$, with the left and right triangles at the extremes. Panel (C) varies the variance multiplier $b$ with $a$ held at zero, from $b = 0$, where the error variance is constant, to $b = 100$. Panel (D) shows the four error distributions, discrete, lognormal, normal and uniform. Panel (E) holds the model fixed and varies only the predictor distribution. The settings are chosen to make each pattern visible, with a small error standard deviation of 0.05 in panel (A) and a large variance multiplier of $b = 100$ in panels (B). The training and test samples carry far more noise than these illustrations, so the same departures are correspondingly harder to see there."}
 
 library(patchwork)
 
@@ -462,7 +468,7 @@ DDDDFEEEE
 wrap_plots(p_a, p_b, p_bv, p_c, p_d, plot_spacer(), design = design)
 ```
 
-```{r diff-def, fig.pos="!h", fig.width=8/5*9, fig.height=6/4*5, fig.cap = "The training samples cover every combination of the factors in Table \\ref{tab:factor}, and these panels show a few of them. Panel (A) repeats the 17 shapes of Figure \\ref{fig:diff-abc}A with a second predictor in the simulation. Panel (B) combines the non-linearity with heteroskedasticity. Panel (C) combines the four error distributions with heteroskedasticity. Panel (D) combines the non-linearity with the four error distributions."}
+```{r diff-def, fig.pos = "!htbp", fig.width=8/5*9, fig.height=6/4*5, fig.cap = "The training samples cover every combination of the factors in Table \\ref{tab:factor}, and these panels show a few of them. Panel (A) repeats the 17 shapes of Figure \\ref{fig:diff-abc}A with a second predictor in the simulation. Panel (B) combines the non-linearity with heteroskedasticity. Panel (C) combines the four error distributions with heteroskedasticity. Panel (D) combines the non-linearity with the four error distributions."}
 
 library(patchwork)
 
@@ -556,7 +562,7 @@ CCCCFDDDD
 
 wrap_plots(p_a2, p_b2, p_c2, p_d2, plot_spacer(), design = design2)
 ```
-\begin{table}[!h]
+\begin{table}[!htbp]
 \centering
 \caption{Factors in the synthetic data generating process and their domains. The order $j$ controls the shape of the non-linearity, $a$ the shape of the heteroskedasticity, $b$, $\sigma_\varepsilon$ and $n$ the signal strength, and the three distributions the shape of the predictors and the errors.}
 \label{tab:factor}
@@ -630,7 +636,7 @@ data_overall %>%
 
 The network is adapted from the well-established VGG16 architecture [@simonyan2014very]. Although more recent architectures such as ResNet [@he2016deep] and DenseNet [@huang2017densely] have achieved higher accuracy on image classification benchmarks, VGG16 was chosen as a proven and straightforward architecture with a simple yet effective block structure. Figure \ref{fig:cnn-diag} shows the layout. 
 
-```{r cnn-diag, fig.pos = "!h", fig.cap = "Diagram of the architecture of the optimised computer vision model. Numbers at the bottom of each box show the shape of the output of each layer. The band of each box drawn in a darker color indicates the use of the rectified linear unit activation function. Yellow boxes are 2D convolutional layers, orange boxes are pooling layers, the grey box is the concatenation layer, and the purple boxes are dense layers.", out.width = "100%"}
+```{r cnn-diag, fig.pos = "!htbp", fig.cap = "Diagram of the architecture of the optimised computer vision model. Numbers at the bottom of each box show the shape of the output of each layer. The band of each box drawn in a darker color indicates the use of the rectified linear unit activation function. Yellow boxes are 2D convolutional layers, orange boxes are pooling layers, the grey box is the concatenation layer, and the purple boxes are dense layers.", out.width = "100%"}
 knitr::include_graphics("figures/cnn.pdf")
 ```
 
@@ -780,7 +786,7 @@ test_summary %>%
                     col.names = c("", "RMSE", "$R^2$", "MAE", "Huber loss"))
 ```
 
-```{r model-performance, fig.pos = "!h", fig.cap = "Panel (A) shows hexagonal heatmaps of the prediction error $D - \\hat{D}$ against $D$ on test data for three optimised models with different input sizes. Panel (B) shows scatter plots of $\\hat{D} - D$ against $\\sigma_\\varepsilon$ on test data for the $32 \\times 32$ optimized model, grouped by whether the regression has only a non-linearity violation and whether it includes a second predictor. The brown lines are smoothing curves produced by fitting generalized additive models. The model over-predicts for small $D$ and under-predicts for large $D$, and it over-predicts for small $\\sigma_\\varepsilon$ when the regression has a second predictor.", dev = 'png', dpi = 300, fig.height = 6}
+```{r model-performance, fig.pos = "!htbp", fig.cap = "Panel (A) shows hexagonal heatmaps of the prediction error $D - \\hat{D}$ against $D$ on test data for three optimised models with different input sizes. Panel (B) shows scatter plots of $\\hat{D} - D$ against $\\sigma_\\varepsilon$ on test data for the $32 \\times 32$ optimized model, grouped by whether the regression has only a non-linearity violation and whether it includes a second predictor. The brown lines are smoothing curves produced by fitting generalized additive models. The model over-predicts for small $D$ and under-predicts for large $D$, and it over-predicts for small $\\sigma_\\varepsilon$ when the regression has a second predictor.", dev = 'png', dpi = 300, fig.height = 6}
 library(patchwork)
 
 p_hex <- model_pred %>%
@@ -909,7 +915,7 @@ experiment %>%
                     escape = FALSE,
                     align = "lrrrr",
                     col.names = c("Violation", "RMSE", "$R^2$", "MAE", "Huber loss")) %>%
-  kableExtra::kable_styling(latex_options = "HOLD_position")
+  kableExtra::kable_styling(latex_options = "hold_position")
 ```
 
 ```{r hist-null-human}
@@ -955,14 +961,14 @@ bind_rows(
                     col.names = c("Violations", "\\#Samples", "\\#Agreements", "Agreement rate")) %>%
   kableExtra::pack_rows("Compared with conventional tests", 1, 2) %>%
   kableExtra::pack_rows("Compared with visual tests conducted by human", 3, 4) %>%
-  kableExtra::kable_styling(latex_options = "HOLD_position")
+  kableExtra::kable_styling(latex_options = "hold_position")
 ```
 
 Table \ref{tab:human-conv-table} compares the computer vision method’s rejection decisions with those of conventional tests and human visual tests. The agreement rates with conventional tests are 79.44% for heteroskedasticity cases and 74.13% for non-linearity cases, while those with human visual tests are 72.96% and 72.74%, respectively. The method thus aligns with the two benchmarks to a similar degree, slightly more closely with conventional tests than with human visual judgements, but the moderate level of agreement indicates that it does not fully reproduce either.
 
 Figure \ref{fig:decision-comparison} shows a parallel coordinate plot of the decisions from human visual tests, the computer vision method, and conventional tests for the same lineups. All three procedures agree in just over half of the lineups, rejecting 32% of them together and accepting 24% together, and disagree on the remaining 44%. Most of the remaining disagreement comes from lineups that humans do not reject but conventional tests do. Among lineups that humans do not reject, conventional tests reject about half, whereas the method rejects only 25%. Conversely, the method rarely rejects lineups that conventional tests do not, and rarely misses those that humans reject. The method’s decisions therefore fall between the two benchmarks. It flags more violations than humans do, but is more conservative than conventional tests.
 
-```{r decision-comparison, fig.pos = "!h", fig.cap = "Parallel coordinate plots of the decisions made by the human visual tests, the computer vision model and the conventional test, for non-linearity (left) and heteroskedasticity (right) lineups. All three procedures agree in just over half of the lineups, rejecting 32% of them together and accepting 24% together. Among lineups that humans do not reject, the method rejects less often than conventional tests do.", fig.height = 3.2}
+```{r decision-comparison, fig.pos = "!htbp", fig.cap = "Parallel coordinate plots of the decisions made by the human visual tests, the computer vision model and the conventional test, for non-linearity (left) and heteroskedasticity (right) lineups. All three procedures agree in just over half of the lineups, rejecting 32% of them together and accepting 24% together. Among lineups that humans do not reject, the method rejects less often than conventional tests do.", fig.height = 3.2}
 library(ggpcp)
 
 p_pcp <- mutate(experiment, type = ifelse(type == "polynomial", "Non-linearity", "Heteroskedasticity")) %>%
@@ -998,7 +1004,7 @@ Among lineups with $|D - 2| < 0.5$, the average rejection rates for the computer
 
 Figure \ref{fig:power} tells a similar story, with the fitted power curves illustrating how the sensitivity of each procedure changes with the magnitude of the departure. Following @majumder2013validation, we fit each curve using logistic regression with a single slope in $D$ and an offset of $\log(0.05/0.95)$, fixing the rejection probability at 5\% under $H_0$. At every $D$ the conventional test's curve is highest, the visual test's lowest, and the computer vision method's lies between them. In the non-linearity panel the visual test's curve does not reach one within the observed range, while the other two do.
 
-```{r power, fig.pos = "!h", fig.cap = "Rejection rates of visual tests, conventional tests and the computer vision method. Marks along the top of the plot represent rejections made by each procedure, and marks along the bottom represent acceptances. Curves are fitted by logistic regression with a single slope in $D$ and no intercept but an offset equal to $\\log(0.05/0.95)$. The method is less sensitive than conventional tests for small $D$ but similarly sensitive for large $D$, and visual tests are least sensitive overall.", fig.width = 7, fig.height = 3.5}
+```{r power, fig.pos = "!htbp", fig.cap = "Rejection rates of visual tests, conventional tests and the computer vision method. Marks along the top of the plot represent rejections made by each procedure, and marks along the bottom represent acceptances. Curves are fitted by logistic regression with a single slope in $D$ and no intercept but an offset equal to $\\log(0.05/0.95)$. The method is less sensitive than conventional tests for small $D$ but similarly sensitive for large $D$, and visual tests are least sensitive overall.", fig.width = 7, fig.height = 3.5}
 
 max_actual_ss <- max(filter(experiment, !attention_check, !null_lineup)$actual_ss)
 max_poly_ss <- max(filter(experiment, !attention_check, !null_lineup, type == "polynomial")$actual_ss)
@@ -1096,7 +1102,7 @@ $$
 
 \noindent where $\hat{D}_{\text{null}}^{(j)}$ is the predicted distance of the $j$-th null plot and $m$ is the number of null plots. A negative $\delta_{\text{adj}}$ marks a lineup in which at least one null plot carries a larger predicted distance than the observed plot.
 
-```{r delta, fig.pos = "!h", fig.cap = "A weighted detection rate vs adjusted $\\delta$-difference plot. The brown curve is a smoothing line fitted by a generalised additive model. Detection rises with $\\delta_{\\text{adj}}$, and the lineups at negative values are those in which at least one null plot carries a larger predicted distance than the observed plot.", fig.width = 6, fig.height = 3, out.width = "80%"}
+```{r delta, fig.pos = "!htbp", fig.cap = "A weighted detection rate vs adjusted $\\delta$-difference plot. The brown curve is a smoothing line fitted by a generalised additive model. Detection rises with $\\delta_{\\text{adj}}$, and the lineups at negative values are those in which at least one null plot carries a larger predicted distance than the observed plot.", fig.width = 6, fig.height = 3, out.width = "80%"}
 experiment %>%
   left_join(lineup_vss %>%
               group_by(unique_lineup_id) %>%
@@ -1116,15 +1122,15 @@ The exceptions are consistent with that reading. Nearly half the lineups ($45\%$
 
 # Examples {#sec-examples}
 
-In this section, we present the performance of the computer vision method on three example datasets, including the dataset associated with the residual plot displaying a "left-triangle" shape, the Boston housing dataset [@harrison1978hedonic], and the "dino" datasets from the `datasauRus` package [@datasaurus]. 
+In this section, we present the performance of the computer vision method on three example datasets: the dataset associated with the residual plot displaying a "left-triangle" shape, the Boston housing dataset [@harrison1978hedonic], and the "dino" dataset from the `datasauRus` package [@datasaurus]. 
 
 ## Left-triangle
 
-In Section \ref{sec-model-introduction}, we introduced a residual plot (Figure \ref{fig:false-check}A) where the "left-triangle" shape could be misinterpreted as evidence of heteroskedasticity. Although the residuals are drawn from a correctly specified model, the Breusch-Pagan test rejects $H_0$ ($p = 0.046$). This visual artifact stems from the skewed distribution of fitted values, as later illustrated in the lineup in Figure \ref{fig:lineup}A, where similar "left-triangle" patterns appear across all residual plots. Since the observed plot (at position 10) is visually indistinguishable from the null plots, a visual test would not reject $H_0$.
+In Section \ref{sec-model-introduction}, we introduced a residual plot (Figure \ref{fig:false-check}A) where the "left-triangle" shape could be misinterpreted as evidence of heteroskedasticity. Although the residuals are drawn from a correctly specified model, the Breusch--Pagan test rejects $H_0$ ($p = 0.046$). This visual artefact stems from the skewed distribution of fitted values, as later illustrated in the lineup in Figure \ref{fig:lineup}A, where similar "left-triangle" patterns appear across all residual plots. Since the observed plot (at position 10) is visually indistinguishable from the null plots, a visual test would not reject $H_0$.
 
-The computer vision method yields the same conclusion from the lineup. As shown in Figure \ref{fig:false-check}C, the predicted distance $\hat{D} = 1.06$ falls to about half the 95% quantile of the null distribution ($2.18$), with a $p$-value of $0.33$. The bootstrapped distribution further suggests that rejection of the fitted model is highly unlikely. Together, the visual and computer vision-based tests do not reject $H_0$, in contrast to the Breusch-Pagan test, which lacks the context provided by null plots and may be misled by visual artifacts.
+The computer vision method yields the same conclusion from the lineup. As shown in Figure \ref{fig:false-check}C, the predicted distance $\hat{D} = 1.06$ is about half the 95% quantile of the null distribution ($2.18$), with a $p$-value of $0.33$. The bootstrapped distribution further suggests that rejection of the fitted model is highly unlikely. Together, the visual and computer vision-based tests do not reject $H_0$, in contrast to the Breusch--Pagan test, which lacks the context provided by null plots and may be misled by visual artefacts.
 
-To further interpret the computer vision model’s output, the attention map in Figure \ref{fig:false-check}B, computed as the gradient of the output with respect to the grayscale input, shows that the top-right and bottom-right corners of the residual plot have the most influence, corresponding to the triangle’s vertices. In addition, a principal component analysis (PCA) of the 256 features extracted by the model’s global pooling layer (Figure \ref{fig:false-check}D) shows that null and bootstrapped plots cluster together in the space defined by the first two principal components, and the observed residual plot is covered by the cluster. This overlap reinforces the conclusion that the observed plot is visually indistinct, aligning with our interpretation of the lineup.
+To further interpret the computer vision model’s output, the attention map in Figure \ref{fig:false-check}B, computed as the gradient of the output with respect to the grayscale input, shows that the top-right and bottom-right corners of the residual plot have the most influence, corresponding to the triangle’s vertices. In addition, a principal component analysis (PCA) of the 256 features extracted by the model’s global pooling layer (Figure \ref{fig:false-check}D) shows that null and bootstrapped plots cluster together in the space defined by the first two principal components, and the observed residual plot lies within the cluster. This overlap reinforces the conclusion that the observed plot is visually indistinct, aligning with our interpretation of the lineup.
 
 ```{r}
 set.seed(452)
@@ -1246,7 +1252,7 @@ if (!file.exists(here("cached_data/fig1_attention_map.rds"))) {
 ```
 
 
-```{r false-check, fig.pos = "H", fig.cap = 'A summary of the residual plot assessment evaluated on 200 null plots and 200 bootstrapped plots. (A) The observed residual plot exhibiting a ``left-triangle" shape. (B) The attention map highlights the top-right and bottom-right corners of the residual plot as the most influential.  (C) The density plot shows predicted distances for null (yellow) and bootstrapped (green) plots. The fitted model is not rejected because $\\hat{D} < Q_{null}(0.95)$. (D) Null and bootstrapped plots cluster together in the space defined by the first two principal components of the global pooling layer. The cluster also covers the observed residual plot.', fig.height = 8, out.width = "80%"}
+```{r false-check, fig.pos = "!htbp", fig.cap = 'A summary of the residual plot assessment evaluated on 200 null plots and 200 bootstrapped plots. (A) The observed residual plot exhibiting a ``left-triangle" shape. (B) The attention map highlights the top-right and bottom-right corners of the residual plot as the most influential.  (C) The density plot shows predicted distances for null (yellow) and bootstrapped (green) plots. The fitted model is not rejected because $\\hat{D} < Q_{null}(0.95)$. (D) Null and bootstrapped plots cluster together in the space defined by the first two principal components of the global pooling layer. The cluster also covers the observed residual plot.', fig.height = 8, out.width = "80%"}
 p1 <- my_vi$plot_resid(theme = theme_light()) + ggtitle(glue("(A) Residual plot")) 
 p2 <- readRDS(here("cached_data/fig1_attention_map.rds")) + ggtitle("(B) Attention map")
 p3 <- my_vi$summary_plot() +
@@ -1280,7 +1286,7 @@ p4 <- pca_result %>%
 patchwork::wrap_plots(p1, p2, p3, p4, nrow = 2, widths = c(1, 1), heights = c(1, 1))
 ```
 
-```{r false-lineup, fig.pos = "H", fig.height = 8, out.width = "70%"}
+```{r false-lineup, fig.pos = "!htbp", fig.height = 8, out.width = "70%"}
 pos <- 10
 result <- tibble()
 for (i in c(1:20)[-pos]) {
@@ -1304,7 +1310,7 @@ l1 <- result %>%
 
 The Boston housing dataset, originally published by @harrison1978hedonic, provides insights into housing in the Boston, Massachusetts area. For illustration, we use a reduced Kaggle version containing 489 observations and four variables: average number of rooms per dwelling (RM), percentage of lower status population (LSTAT), pupil-teacher ratio by town (PTRATIO), and median home value (MEDV). We fit a linear regression model with MEDV as the response and the remaining variables as predictors, focusing on detecting non-linearity, because the relationships between RM and MEDV or LSTAT and MEDV are non-linear.
 
-Figure \ref{fig:boston-check} summarises the model evaluation. The residual plot (Figure \ref{fig:boston-check}A) reveals a distinct "U"-shaped pattern, suggesting non-linearity. The RESET test strongly rejects $H_0$ with a very small $p$-value, and the computer vision model yields a large predicted distance $\hat{D} = 6.48$, more than four times the 95% quantile of the null distribution ($1.52$), with $p\text{-value} = 0.005$. The bootstrapped distribution also shows widespread rejection, indicating the model is likely misspecified. The attention map (Figure \ref{fig:boston-check}B) highlights the central region of the residual plot, corresponding to the turning point of the "U", as most influential. In the PCA projection (Figure \ref{fig:boston-check}D), bootstrapped and null plots form two distinct clusters, emphasizing the visual separability. This aligns with the lineup in Figure \ref{fig:lineup}B, where the observed plot stands out clearly. A human visual test would also likely reject $H_0$ in this case.
+Figure \ref{fig:boston-check} summarises the model evaluation. The residual plot (Figure \ref{fig:boston-check}A) reveals a distinct "U"-shaped pattern, suggesting non-linearity. The RESET test strongly rejects $H_0$ with a very small $p$-value, and the computer vision model yields a large predicted distance $\hat{D} = 6.48$, more than four times the 95% quantile of the null distribution ($1.52$), with $p\text{-value} = 0.005$. The bootstrapped distribution also shows widespread rejection, indicating the model is likely misspecified. The attention map (Figure \ref{fig:boston-check}B) highlights the central region of the residual plot, corresponding to the turning point of the "U", as most influential. In the PCA projection (Figure \ref{fig:boston-check}D), bootstrapped and null plots form two distinct clusters, emphasising the visual separability. This aligns with the lineup in Figure \ref{fig:lineup}B, where the observed plot stands out clearly. A human visual test would also likely reject $H_0$ in this case.
 
 
 ```{r}
@@ -1369,7 +1375,7 @@ if (!file.exists(here("cached_data/boston_attention_map.rds"))) {
 ```
 
 
-```{r boston-check, fig.pos = "H", fig.cap = 'A summary of the residual plot assessment for the Boston housing fitted model evaluated on 200 null plots and 200 bootstrapped plots. (A) The observed residual plot exhibiting a ``U" shape. (B) The attention map highlights the central region of the ``U" shape as the most influential part of the residual plot. (C) The density plot shows predicted distances for null (yellow) and bootstrapped (green) plots. The fitted model is rejected because $\\hat{D} \\geq Q_{null}(0.95)$. (D) Bootstrapped and null plots form distinct clusters in the space of the first two principal components from the global pooling layer, highlighting their visual separability.', fig.height = 8, out.width = "80%"}
+```{r boston-check, fig.pos = "!htbp", fig.cap = 'A summary of the residual plot assessment for the Boston housing fitted model evaluated on 200 null plots and 200 bootstrapped plots. (A) The observed residual plot exhibiting a ``U" shape. (B) The attention map highlights the central region of the ``U" shape as the most influential part of the residual plot. (C) The density plot shows predicted distances for null (yellow) and bootstrapped (green) plots. The fitted model is rejected because $\\hat{D} \\geq Q_{null}(0.95)$. (D) Bootstrapped and null plots form distinct clusters in the space of the first two principal components from the global pooling layer, highlighting their visual separability.', fig.height = 8, out.width = "80%"}
 p1 <- my_vi$plot_resid(theme = theme_light()) + ggtitle(glue("(A) Residual plot")) 
 p2 <- readRDS(here("cached_data/boston_attention_map.rds")) + ggtitle("(B) Attention map")
 p3 <- my_vi$summary_plot() +
@@ -1403,7 +1409,7 @@ p4 <- pca_result %>%
 patchwork::wrap_plots(p1, p2, p3, p4, nrow = 2, widths = c(1, 1), heights = c(1, 1))
 ```
 
-```{r boston-lineup, fig.pos = "H", fig.height = 8, out.width = "70%"}
+```{r boston-lineup, fig.pos = "!htbp", fig.height = 8, out.width = "70%"}
 pos <- 7
 result <- tibble()
 for (i in c(1:20)[-pos]) {
@@ -1428,7 +1434,7 @@ l2 <- result %>%
 
 ## DatasauRus
 
-Beyond common departures such as non-linearity, heteroskedasticity, and non-normality, the computer vision model may also be sensitive to unusual visual patterns, such as shapes resembling real-world objects, particularly when these are absent from the null plots. These cases are challenging to categorize using conventional model diagnostics, so we compare the model's output with results from the RESET test, Breusch-Pagan test, and Shapiro-Wilk test [@shapiro1965analysis].
+Beyond common departures such as non-linearity, heteroskedasticity, and non-normality, the computer vision model may also be sensitive to unusual visual patterns, such as shapes resembling real-world objects, particularly when these are absent from the null plots. These cases are challenging to categorise using conventional model diagnostics, so we compare the model's output with results from the RESET test, Breusch--Pagan test, and Shapiro-Wilk test [@shapiro1965analysis].
 
 The "dino" dataset from the `datasauRus` R package illustrates this situation. It contains only two variables, $x$ and $y$, but fitting a regression model produces a residual plot that clearly resembles a dinosaur (Figure \ref{fig:dino-check}A). This pattern is visually distinctive in the lineup shown in Figure \ref{fig:lineup}C, where a human visual test would undoubtedly reject $H_0$.
 
@@ -1491,7 +1497,7 @@ if (!file.exists(here("cached_data/dino_attention_map.rds"))) {
 }
 ```
 
-```{r dino-check, fig.pos = "H", fig.cap = 'A summary of the residual plot assessment for the datasauRus fitted model evaluated on 200 null plots and 200 bootstrapped plots. (A) The residual plot exhibits a ``dinosaur" shape. (B) The attention map highlights the ``dinosaur" shape, indicating the model\'s decision is driven by human-recognizable features.(C) The density plot shows predicted distances for null (yellow) and bootstrapped (green) plots. The fitted model is rejected because $\\hat{D} \\geq Q_{null}(0.95)$. (D) The bootstrapped plots cluster at the corner of the null plot cluster, yet remain isolated in the space defined by the first two principal components of the global pooling layer.', fig.height = 8, out.width = "80%"}
+```{r dino-check, fig.pos = "!htbp", fig.cap = 'A summary of the residual plot assessment for the datasauRus fitted model evaluated on 200 null plots and 200 bootstrapped plots. (A) The residual plot exhibits a ``dinosaur" shape. (B) The attention map highlights the ``dinosaur" shape, indicating the model\'s decision is driven by human-recognizable features.(C) The density plot shows predicted distances for null (yellow) and bootstrapped (green) plots. The fitted model is rejected because $\\hat{D} \\geq Q_{null}(0.95)$. (D) The bootstrapped plots cluster at the corner of the null plot cluster, yet remain isolated in the space defined by the first two principal components of the global pooling layer.', fig.height = 8, out.width = "80%"}
 
 p1 <- my_vi$plot_resid(theme = theme_light()) + ggtitle(glue("(A) Residual plot")) 
 p2 <- readRDS(here("cached_data/dino_attention_map.rds")) + ggtitle("(B) Attention map")
@@ -1526,7 +1532,7 @@ p4 <- pca_result %>%
 patchwork::wrap_plots(p1, p2, p3, p4, nrow = 2, widths = c(1, 1), heights = c(1, 1))
 ```
 
-```{r dino-lineup, fig.pos = "H", fig.height = 8, out.width = "70%"}
+```{r dino-lineup, fig.pos = "!htbp", fig.height = 8, out.width = "70%"}
 pos <- 17
 result <- tibble()
 for (i in c(1:20)[-pos]) {
@@ -1546,17 +1552,17 @@ l3 <- result %>%
   ggtitle("(C) Lineup for datasauRus")
 ```
 
-Consistent with this, the computer vision model assigns a predicted distance $\hat{D} = 3.85$, above the 95% quantile of the null distribution ($2.27$), with $p\text{-value} = 0.005$, leading to rejection of $H_0$. The bootstrapped distribution further supports this, with most fitted models also being rejected. In contrast, the RESET and Breusch-Pagan tests yield $p$-values above $0.3$, suggesting no violation. Only the Shapiro-Wilk test rejects normality with a small $p$-value.
+Consistent with this, the computer vision model assigns a predicted distance $\hat{D} = 3.85$, above the 95% quantile of the null distribution ($2.27$), with $p\text{-value} = 0.005$, leading to rejection of $H_0$. The bootstrapped distribution further supports this, with most fitted models also being rejected. In contrast, the RESET and Breusch--Pagan tests yield $p$-values above $0.3$, suggesting no violation. Only the Shapiro-Wilk test rejects normality with a small $p$-value.
 
-Crucially, the attention map in Figure \ref{fig:dino-check}B highlights the dinosaur shape, indicating that the model’s decision is driven by human-perceptible features. The model appears to capture contours and outlines in a manner similar to human visual interpretation. In the PCA plot (Figure \ref{fig:dino-check}D), the cluster of bootstrapped plots is positioned at the corner of the cluster of null plots, isolated from the cluster of null plots.
+Crucially, the attention map in Figure \ref{fig:dino-check}B highlights the dinosaur shape, indicating that the model’s decision is driven by human-perceptible features. The model appears to capture contours and outlines in a manner similar to human visual interpretation. In the PCA plot (Figure \ref{fig:dino-check}D), the cluster of bootstrapped plots is positioned at the corner of the cluster of null plots, separated from it.
 
-In practice, such visual artifacts would be difficult to detect without inspecting the residual plot directly. Furthermore, analysts do not always test for normality, and even when violations are found, they are often deemed acceptable due to the robustness of linear regression under quasi-likelihood theory. This example highlights the value of visual diagnostics and the unique role of the proposed computer vision model in supporting them.
+In practice, such visual artefacts would be difficult to detect without inspecting the residual plot directly. Furthermore, analysts do not always test for normality, and even when violations are found, they are often deemed acceptable due to the robustness of linear regression under quasi-likelihood theory [@wedderburn1974quasi]. This example highlights the value of visual diagnostics and the unique role of the proposed computer vision model in supporting them.
 
 Taken together, the three cases illustrate how the computer vision method reproduces visual judgements without requiring a panel of human viewers. In the first case, a conventional test rejects the null but the method does not, agreeing with the visual assessment. Although the plot contains a triangle, the same feature also appears in the null plots generated for these residuals and fitted values, so the triangle does not provide sufficient evidence against the null despite being visually salient. In the third case, the method rejects the null even though two conventional tests fail to do so, again agreeing with the visual assessment. Here, the deviation is visually apparent, yet the test statistics fail to capture it. The second case provides a contrasting example in which all procedures agree.
 
-These differences reflect what each procedure compares. A conventional test reduces the plot to a statistic designed to detect a particular type of departure and evaluates it against the corresponding null distribution. Its sensitivity is therefore limited to the departures that statistic captures. The computer vision method instead scores every plot in the same way and compares the score of the observed plot with those of null plots obtained by rotating the residuals. The rotations preserve the fitted values and residual magnitudes, so features arising from these quantities even when the fitted model is correct are also present in the null plots. Evidence against $H_0$ therefore comes from visual features that distinguish the observed plot from the null plots, much as a viewer judges the observed plot against the null plots in a lineup. The attention maps further suggest that the model focuses on visual features that a human viewer would also recognise, helping explain the agreement across the three cases.
+These differences reflect what each procedure compares. A conventional test reduces the plot to a statistic designed to detect a particular type of departure and evaluates it against the corresponding null distribution. Its sensitivity is therefore limited to the departures that statistic captures. The computer vision method instead scores every plot in the same way and compares the score of the observed plot with those of null plots obtained by rotating the residuals. The rotations preserve the fitted values and residual magnitudes, so features arising from these quantities, even when the fitted model is correct, are also present in the null plots. Evidence against $H_0$ therefore comes from visual features that distinguish the observed plot from the null plots, much as a viewer judges the observed plot against the null plots in a lineup. The attention maps further suggest that the model focuses on visual features that a human viewer would also recognise, helping explain the agreement across the three cases.
 
-```{r lineup, fig.pos = "H", fig.cap = 'Lineups of residual plots for the ``left-triangle", ``Boston housing", and ``datasauRus" datasets. (A) Observed plot at position 10; no clear visual difference. (B) Observed plot at position 7; ``U"-shape clearly stands out. (C) Observed plot at position 17; distinctly artificial and easily identifiable.', fig.width = 10, fig.height = 4}
+```{r lineup, fig.pos = "!htbp", fig.cap = 'Lineups of residual plots for the ``left-triangle", ``Boston housing", and ``datasauRus" datasets. (A) Observed plot at position 10; no clear visual difference. (B) Observed plot at position 7; ``U"-shape clearly stands out. (C) Observed plot at position 17; distinctly artificial and easily identifiable.', fig.width = 10, fig.height = 4}
 patchwork::wrap_plots(l1, l2, l3, ncol = 3, widths = c(1, 1, 1))
 ```
 
@@ -1622,4 +1628,4 @@ The human subject data used in this study were originally collected under ethica
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process {-}
 
-During the preparation of this work the author(s) used ChatGPT (OpenAI, GPT-5.5, accessed Nov 2026) in order to improve the clarity and fluency of the manuscript text. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the publication. All content was reviewed and verified by the authors to ensure accuracy and integrity.
+During the preparation of this work the author(s) used ChatGPT (OpenAI, GPT-5.5, accessed Nov 2026) in order to improve the clarity and fluency of the manuscript text. In the final review Claude (Anthropic, Fable 5 and Opus 5.5, accessed Dec 2026) was used to proofread the manuscript for spelling, grammar and clarity, to check the mathematical statements and derivations. After using these tools/services, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the publication. All content was reviewed and verified by the authors to ensure accuracy and integrity.
