@@ -1558,6 +1558,8 @@ patchwork::wrap_plots(l1, l2, l3, ncol = 3, widths = c(1, 1, 1))
 
 # Limitations and future works {#sec-limitations}
 
+<!-- DC TODO: This could have more explanation on what other ways the data was delivered to the computer vision model, e.g. response variable as binary; sending the actual data instead of images; and different architectures attempted. This sort of discussion might be more interesting that the current set of limitations -->
+
 The computer vision model performs well under the synthetic data generation scheme, across the three illustrative examples, and on the lineup data. This study nevertheless has several limitations that point to directions for future work.
 
 The proposed distance measure assumes that the true model is a classical normal linear regression model, which is restrictive. Extending it to other classes of regression model would take a distance measure tailored to each class and a model retrained on it, although the convolutional blocks could be reused through transfer learning, since they already capture the relevant visual features. An alternative is to transform the residuals towards normality and constant variance, potentially allowing the current measure to be applied to a broader range of models.
