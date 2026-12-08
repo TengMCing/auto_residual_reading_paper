@@ -60,7 +60,7 @@ numbersections: true
 
 keywords:
   - statistical graphics
-  - data visualization
+  - data visualisation
   - visual inference
   - computer vision
   - machine learning
@@ -630,7 +630,7 @@ data_overall %>%
 
 The network is adapted from the well-established VGG16 architecture [@simonyan2014very]. Although more recent architectures such as ResNet [@he2016deep] and DenseNet [@huang2017densely] have achieved higher accuracy on image classification benchmarks, VGG16 was chosen as a proven and straightforward architecture with a simple yet effective block structure. Figure \ref{fig:cnn-diag} shows the layout. 
 
-```{r cnn-diag, fig.pos = "!h", fig.cap = "Diagram of the architecture of the optimized computer vision model. Numbers at the bottom of each box show the shape of the output of each layer. The band of each box drawn in a darker color indicates the use of the rectified linear unit activation function. Yellow boxes are 2D convolutional layers, orange boxes are pooling layers, the grey box is the concatenation layer, and the purple boxes are dense layers.", out.width = "100%"}
+```{r cnn-diag, fig.pos = "!h", fig.cap = "Diagram of the architecture of the optimised computer vision model. Numbers at the bottom of each box show the shape of the output of each layer. The band of each box drawn in a darker color indicates the use of the rectified linear unit activation function. Yellow boxes are 2D convolutional layers, orange boxes are pooling layers, the grey box is the concatenation layer, and the purple boxes are dense layers.", out.width = "100%"}
 knitr::include_graphics("figures/cnn.pdf")
 ```
 
@@ -748,9 +748,9 @@ Refitting the model on resampled data provides a complementary view of the varia
 
 ## Model performance {#sec-results-accuracy}
 
-Table \ref{tab:performance} summarizes the test performance of the optimized models across three input sizes, using 80,000 training samples and 8,000 test samples generated as described in Section \ref{sec-data-generation}. The $32 \times 32$ model consistently outperformed the others, with a mean absolute error of approximately $0.43$, a negligible deviation given the typical $D$ range of $0$ to $7$. High $R^2$ values also indicated strong linear correlation between predictions and targets. Based on these results, we used the best-performing $32 \times 32$ model for subsequent analyses.
+Table \ref{tab:performance} summarises the test performance of the optimised models across three input sizes, using 80,000 training samples and 8,000 test samples generated as described in Section \ref{sec-data-generation}. The $32 \times 32$ model consistently outperformed the others, with a mean absolute error of approximately $0.43$, a negligible deviation given the typical $D$ range of $0$ to $7$. High $R^2$ values also indicated strong linear correlation between predictions and targets. Based on these results, we used the best-performing $32 \times 32$ model for subsequent analyses.
 
-Figure \ref{fig:model-performance}A shows a hexagonal heatmap of $D - \hat{D}$ versus $D$. Smoothing curves [fitted by generalized additive models, @hastie2017generalized] reveal that all models performed well for $1.5 < D < 6$, where no structural issues were observed. Over-prediction occurred when $D < 1.5$, and under-prediction primarily when $\hat{D} > 6$. For null plots ($D = 0$), over-prediction was expected (see Section \ref{sec-model-statistical-testing}), but not under-prediction. Therefore, we analysed the relationship between residuals and all the factors involved in the data generating process. We found that most deviations stemmed from non-linearity and the presence of a second predictor in the synthetic data model, where small error variances caused under-predictions and large error variances caused over-prediction, as illustrated in Figure \ref{fig:model-performance}B.
+Figure \ref{fig:model-performance}A shows a hexagonal heatmap of $D - \hat{D}$ versus $D$. Smoothing curves [fitted by generalised additive models, @hastie2017generalized] reveal that all models performed well for $1.5 < D < 6$, where no structural issues were observed. Over-prediction occurred when $D < 1.5$, and under-prediction primarily when $D > 6$. For null plots ($D = 0$), over-prediction was expected (see Section \ref{sec-model-statistical-testing}), but the under-prediction was not. Therefore, we analysed the relationship between residuals and all the factors involved in the data generating process. We found that most deviations stemmed from non-linearity and the presence of a second predictor in the synthetic data model, where small error variances caused under-predictions and large error variances caused over-prediction, as illustrated in Figure \ref{fig:model-performance}B.
 
 To investigate further, we stratified the training and test sets by violation type and re-evaluated model performance (Table \ref{tab:data-overall}). Null plots had the highest prediction errors, whereas non-normality was the easiest to predict, with an RMSE of approximately $0.3$. Non-linearity was more difficult to assess (RMSE $\approx 0.8$) than heteroskedasticity (RMSE $\approx 0.6$) or non-normality. Plots containing multiple violations showed intermediate performance.
 
@@ -774,13 +774,13 @@ test_summary %>%
   kableExtra::kable(format = "latex",
                     booktabs = TRUE,
                     label = "performance",
-                    caption = "Test performance of three optimized models with different input sizes. Metrics compare the predicted distance $\\hat{D}$ (model output) with the target distance $D$ generated from the synthetic data model. RMSE is the root mean squared error, $R^2$ the squared correlation between the two, MAE the mean absolute error, and Huber loss its average over the test set.",
+                    caption = "Test performance of three optimised models with different input sizes. Metrics compare the predicted distance $\\hat{D}$ (model output) with the target distance $D$ generated from the synthetic data model. RMSE is the root mean squared error, $R^2$ the squared correlation between the two, MAE the mean absolute error, and Huber loss its average over the test set.",
                     escape = FALSE,
                     align = "lrrrr",
                     col.names = c("", "RMSE", "$R^2$", "MAE", "Huber loss"))
 ```
 
-```{r model-performance, fig.pos = "!h", fig.cap = "Panel (A) shows hexagonal heatmaps of the prediction error $\\hat{D} - D$ against $D$ on test data for three optimized models with different input sizes. Panel (B) shows scatter plots of $\\hat{D} - D$ against $\\sigma_\\varepsilon$ on test data for the $32 \\times 32$ optimized model, grouped by whether the regression has only a non-linearity violation and whether it includes a second predictor. The brown lines are smoothing curves produced by fitting generalized additive models. The model over-predicts for small $D$ and under-predicts for large $D$, and it over-predicts for small $\\sigma_\\varepsilon$ when the regression has a second predictor.", dev = 'png', dpi = 300, fig.height = 6}
+```{r model-performance, fig.pos = "!h", fig.cap = "Panel (A) shows hexagonal heatmaps of the prediction error $D - \\hat{D}$ against $D$ on test data for three optimised models with different input sizes. Panel (B) shows scatter plots of $\\hat{D} - D$ against $\\sigma_\\varepsilon$ on test data for the $32 \\times 32$ optimized model, grouped by whether the regression has only a non-linearity violation and whether it includes a second predictor. The brown lines are smoothing curves produced by fitting generalized additive models. The model over-predicts for small $D$ and under-predicts for large $D$, and it over-predicts for small $\\sigma_\\varepsilon$ when the regression has a second predictor.", dev = 'png', dpi = 300, fig.height = 6}
 library(patchwork)
 
 p_hex <- model_pred %>%
@@ -853,7 +853,7 @@ p_hex / p_scatter
 
 ## Comparison with human visual inference and conventional tests {#sec-results-agreement}
 
-Evaluating a method that automates visual inference requires a benchmark for determining which departures from model assumptions are meaningful in practice. @li2024plot provided relevant experimental evidence by comparing human judgements with conventional residual-based tests using lineups of residual plots. The study found that conventional tests judged regression models inadequate almost twice as often as human viewers. Many of these rejections arose from departures that were not visually distinguishable from null plots and were too small to meaningfully affect downstream analyses. Although conventional tests can detect small but real departures, these findings suggest that statistical significance alone may not reflect the practical importance of a departure. The lineups from this experiment provide human assessments of individual plots, allowing us to evaluate how closely our method's resulting decisions correspond to human judgements.
+Evaluating a method that automates visual inference requires a benchmark for determining which departures from model assumptions are meaningful in practice. @li2024plot provided relevant experimental evidence by comparing human judgements with conventional residual-based tests using lineups of residual plots. The study found that conventional tests judged regression models inadequate almost twice as often as human viewers reading lineups. (When the observed residual plot is visually indistinguishable from the null plots in its lineup, viewers do not select it, and the model is judged adequate.) Many of these rejections arose from departures that were not visually distinguishable from null plots and were too small to meaningfully affect downstream analyses. Although conventional tests can detect small but real departures, these findings suggest that statistical significance alone may not reflect the practical importance of a departure. The lineups from this experiment provide human assessments of individual plots, allowing us to evaluate how closely our method's resulting decisions correspond to human judgements.
 
 ### Overview of the human subject experiment
 
@@ -887,7 +887,7 @@ experiment <- experiment %>%
   left_join(readRDS(here("data/actual_ss.rds")))
 ```
 
-For each lineup, we predicted $D$ for all plots and rejected $H_0$ when the observed plot had the largest predicted distance, which at 19 nulls is the 5% level the conventional tests use. Each conventional test was applied to the lineups whose violation it is designed to detect, the Ramsey RESET [@ramsey1969tests] to those carrying non-linearity and the Breusch--Pagan test [@breusch1979simple] to those carrying heteroskedasticity.
+For each lineup, we predicted $D$ for all plots and rejected $H_0$ when the observed plot had the largest predicted distance, which at 19 nulls is the 5% level the conventional tests use. Each conventional test was applied to the lineups whose violation it is designed to detect: the Ramsey RESET [@ramsey1969tests] to those carrying non-linearity and the Breusch--Pagan test [@breusch1979simple] to those carrying heteroskedasticity.
 
 Table \ref{tab:experiment-performance} reports performance metrics for $\hat{D}$ on the observed residual plot of each lineup, by violation type. While the performance is slightly worse than on the test data provided in Table \ref{tab:performance}, the mean absolute error remains low at $0.56$ and the correlation between predictions and true values remains high at $0.90$. Consistent with results in Table \ref{tab:data-overall}, non-linearity cases are harder to predict than heteroskedasticity cases.
 
@@ -1086,17 +1086,17 @@ ggplot() +
 
 ### Adjusted $\delta$-difference
 
-The comparisons so far treat the computer vision method and the viewers as making a binary decision. Agreement between those decisions is one question, and whether the predicted distance measures what drives a viewer to select one plot over the others in a lineup is another. A score that ordered lineups by statistical significance alone could still agree with viewers while carrying no perceptual information of its own. We therefore ask whether the lineups that viewers detect more readily are the ones whose observed plot $\hat{D}$ separates most clearly from its null plots, which is the quantity the adjusted$\delta$-difference measures.
+The comparisons so far treat the computer vision method and the viewers as making a binary decision. Agreement between those decisions is one question, and whether the predicted distance measures what drives a viewer to select one plot over the others in a lineup is another. A score that ordered lineups by statistical significance alone could still agree with viewers while carrying no perceptual information of its own. We therefore ask whether the lineups that viewers detect more readily are the ones whose observed plot $\hat{D}$ separates most clearly from its null plots, which is the quantity the adjusted $\delta$-difference measures.
 
 Within a lineup, a viewer selects the plot that appears most different from the others, and a selection counts as a detection when the plot chosen is the observed one. The detection rate of a lineup is the weighted proportion of its viewers who do so.\footnote{Participants could select more than one plot per lineup. A lineup in which no plot was selected receives weight $0.05$, and otherwise, if the observed plot was selected, its weight is the inverse of the number of selections.} We measure how clearly the observed plot stands out from its own nulls by adapting the $\delta$-difference of @chowdhury2018measuring to the predicted distance,
 
 $$
-\delta_{\text{adj}} = \hat{D} - \underset{j}{\text{max}}\left(\hat{D}_{\text{null}}^{(j)}\right) \quad \text{for}~j = 1,...,m,
+\delta_{\text{adj}} = \hat{D} - \max_{1\le j\le m}\left(\hat{D}_{\text{null}}^{(j)}\right),
 $$
 
 \noindent where $\hat{D}_{\text{null}}^{(j)}$ is the predicted distance of the $j$-th null plot and $m$ is the number of null plots. A negative $\delta_{\text{adj}}$ marks a lineup in which at least one null plot carries a larger predicted distance than the observed plot.
 
-```{r delta, fig.pos = "!h", fig.cap = "A weighted detection rate vs adjusted $\\delta$-difference plot. The brown curve is a smoothing line fitted by a generalized additive model. Detection rises with $\\delta_{\\text{adj}}$, and the lineups at negative values are those in which at least one null plot carries a larger predicted distance than the observed plot.", fig.width = 6, fig.height = 3, out.width = "80%"}
+```{r delta, fig.pos = "!h", fig.cap = "A weighted detection rate vs adjusted $\\delta$-difference plot. The brown curve is a smoothing line fitted by a generalised additive model. Detection rises with $\\delta_{\\text{adj}}$, and the lineups at negative values are those in which at least one null plot carries a larger predicted distance than the observed plot.", fig.width = 6, fig.height = 3, out.width = "80%"}
 experiment %>%
   left_join(lineup_vss %>%
               group_by(unique_lineup_id) %>%
@@ -1110,9 +1110,9 @@ experiment %>%
   theme_light()
 ```
 
-Figure \ref{fig:delta} plots the weighted detection rate against $\delta_{\text{adj}}$. The rank correlation is $0.66$ across the 1,116 lineups, and the mean detection rate increases from $0.09$ in the lowest quartile of $\delta_{\text{adj}}$ to $0.13$, $0.31$ and $0.69$ in the successive quartiles. The curve in Figure \ref{fig:delta} is a generalized additive fit of the detection rate on $\delta_{\text{adj}}$. It stays near $0.10$ while $\delta_{\text{adj}}$ is negative and rises steeply once it turns positive, so detection improves once the observed plot outranks every null plot. The predicted distance therefore broadly reflects how readily viewers distinguish the observed plot from its null plots.
+Figure \ref{fig:delta} plots the weighted detection rate against $\delta_{\text{adj}}$. The rank correlation is $0.66$ across the 1,116 lineups, and the mean detection rate increases from $0.09$ in the lowest quartile of $\delta_{\text{adj}}$ to $0.13$, $0.31$ and $0.69$ in the successive quartiles. The curve in Figure \ref{fig:delta} is a generalised additive fit of the detection rate on $\delta_{\text{adj}}$. It stays near $0.10$ while $\delta_{\text{adj}}$ is negative and rises steeply once it turns positive, so detection improves once the observed plot outranks every null plot. The predicted distance therefore broadly reflects how readily viewers distinguish the observed plot from its null plots.
 
-The exceptions are consistent with that reading. Nearly half the lineups ($45\%$) have a negative $\delta_{\text{adj}}$, so at least one null plot ranks above the observed plot, but these have a lower mean distance ($D = 1.5$ against $3.8$) and a lower detection rate ($10\%$ against $47\%$) than the rest, so a negative value mainly marks a violation too subtle to be seen rather than a failure to distinguish plots that are apparent.
+The exceptions are consistent with that reading. Nearly half the lineups ($45\%$) have a negative $\delta_{\text{adj}}$, so at least one null plot ranks above the observed plot, but these have a lower mean distance ($D = 1.5$ against $3.8$) and a lower detection rate ($10\%$ against $47\%$) than the rest, so a negative value mainly marks a violation too subtle to be seen rather than a failure to distinguish plots whose differences are apparent.
 
 # Examples {#sec-examples}
 
@@ -1304,7 +1304,7 @@ l1 <- result %>%
 
 The Boston housing dataset, originally published by @harrison1978hedonic, provides insights into housing in the Boston, Massachusetts area. For illustration, we use a reduced Kaggle version containing 489 observations and four variables: average number of rooms per dwelling (RM), percentage of lower status population (LSTAT), pupil-teacher ratio by town (PTRATIO), and median home value (MEDV). We fit a linear regression model with MEDV as the response and the remaining variables as predictors, focusing on detecting non-linearity, because the relationships between RM and MEDV or LSTAT and MEDV are non-linear.
 
-Figure \ref{fig:boston-check} summarizes the model evaluation. The residual plot (Figure \ref{fig:boston-check}A) reveals a distinct "U"-shaped pattern, suggesting non-linearity. The RESET test strongly rejects $H_0$ with a very small $p$-value, and the computer vision model yields a large predicted distance $\hat{D} = 6.48$, more than four times the 95% quantile of the null distribution ($1.52$), with $p\text{-value} = 0.005$. The bootstrapped distribution also shows widespread rejection, indicating the model is likely misspecified. The attention map (Figure \ref{fig:boston-check}B) highlights the central region of the residual plot, corresponding to the turning point of the "U", as most influential. In the PCA projection (Figure \ref{fig:boston-check}D), bootstrapped and null plots form two distinct clusters, emphasizing the visual separability. This aligns with the lineup in Figure \ref{fig:lineup}B, where the observed plot stands out clearly. A human visual test would also likely reject $H_0$ in this case.
+Figure \ref{fig:boston-check} summarises the model evaluation. The residual plot (Figure \ref{fig:boston-check}A) reveals a distinct "U"-shaped pattern, suggesting non-linearity. The RESET test strongly rejects $H_0$ with a very small $p$-value, and the computer vision model yields a large predicted distance $\hat{D} = 6.48$, more than four times the 95% quantile of the null distribution ($1.52$), with $p\text{-value} = 0.005$. The bootstrapped distribution also shows widespread rejection, indicating the model is likely misspecified. The attention map (Figure \ref{fig:boston-check}B) highlights the central region of the residual plot, corresponding to the turning point of the "U", as most influential. In the PCA projection (Figure \ref{fig:boston-check}D), bootstrapped and null plots form two distinct clusters, emphasizing the visual separability. This aligns with the lineup in Figure \ref{fig:lineup}B, where the observed plot stands out clearly. A human visual test would also likely reject $H_0$ in this case.
 
 
 ```{r}
