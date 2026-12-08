@@ -93,6 +93,14 @@ output:
 highlights.md and are submitted as a separate editable file, not in this
 document. -->
 
+<!-- DC TODO: Parts that could go into supplementary to reduce length and possibly improve readability:
+- The proof of Proposition 1 (§4.2)
+- The architecture detail: the layer-by-layer description (block structure, pooling choice, dense layers, initialisation) plus the cnn.pdf diagram can join the hyperparameter appendix, which already exists for exactly this material. Keep: "adapted from VGG16, up to five convolutional blocks with the count a hyperparameter, image features fused with the five auxiliary features, trained with Adam against MSE; the search space and selected values are in Appendix A." Saves ~a page including the diagram.
+- The Monte Carlo estimation detail: the KDE specifics (Silverman's rule, Equation \ref{eq:kl-mc}, the discrete-errors caveat we added) can compress to two sentences with the formula in supplementary. Keep the Gaussian closed form \ref{eq:kl-gauss} in the main text, since it defines most training labels and shows what the distance responds to.
+- The bin-balancing sampling procedure: the quantile-binning/quota mechanics can compress to one sentence ("samples were accepted into 50 equal-probability bins of $D$ to balance the target's range") with the algorithm in supplementary.
+- Figures diff-abc and diff-def
+-->
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
   message = FALSE,
