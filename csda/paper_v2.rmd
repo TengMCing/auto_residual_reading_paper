@@ -245,7 +245,7 @@ We take a distribution-based approach to comparing residual plots. A residual pl
 
 ## Residual distributions {#sec-residual-distribution}
 
-Consider the classical normal linear regression model, $\boldsymbol{y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{e}$, where $\boldsymbol{y}$ is the $n \times 1$ response vector, $\boldsymbol{X}$ is the $n \times k$ design matrix of rank $k$, $\boldsymbol{\beta}$ is the $k \times 1$ vector of regression coefficients, and $\boldsymbol{e}$ is the vector of random errors. The residuals are $\hat{\boldsymbol{e}} = \boldsymbol{y} - \hat{\boldsymbol{y}} = \boldsymbol{R}\boldsymbol{e}$, where $\boldsymbol{H} = \boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$ is the hat matrix, $\boldsymbol{R} = \boldsymbol{I}_n - \boldsymbol{H}$ is the residual operator, and $\boldsymbol{I}_n$ is the $n \times n$ identity matrix. Since $\boldsymbol{R}$ is symmetric and idempotent, the residuals lie in the $(n-k)$-dimensional subspace orthogonal to the column space of $\boldsymbol{X}$.
+Consider the classical normal linear regression model, $\boldsymbol{y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{e}$, where $\boldsymbol{y}$ is the $n \times 1$ response vector, $\boldsymbol{X}$ is the $n \times k$ design matrix of rank $k$, $\boldsymbol{\beta}$ is the $k \times 1$ vector of regression coefficients, and $\boldsymbol{e}$ is the vector of random errors. The residuals are $\hat{\boldsymbol{e}} = \boldsymbol{y} - \hat{\boldsymbol{y}} = \boldsymbol{R}\boldsymbol{y}$, which equals $\boldsymbol{R}\boldsymbol{e}$ under this model, where $\boldsymbol{H} = \boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$ is the hat matrix, $\boldsymbol{R} = \boldsymbol{I}_n - \boldsymbol{H}$ is the residual operator, and $\boldsymbol{I}_n$ is the $n \times n$ identity matrix. Since $\boldsymbol{R}$ is symmetric and idempotent, the residuals lie in the $(n-k)$-dimensional subspace orthogonal to the column space of $\boldsymbol{X}$, which is the column space of $\boldsymbol{R}$.
 
 Under the classical assumption $\boldsymbol{e} \sim \mathcal{N}(\boldsymbol{0}_n, \sigma^2 \boldsymbol{I}_n)$, the residuals follow a Gaussian distribution with mean zero and covariance $\sigma^2 \boldsymbol{R}$. We call this the **reference residual distribution**,
 
@@ -255,7 +255,7 @@ $$
 
 Since $\boldsymbol{R}$ has rank $n-k$, $Q$ is degenerate in $\mathbb{R}^n$. Its $i$-th marginal has variance $\sigma^2 R_{ii} = \sigma^2(1-h_{ii})$, where $h_{ii}$ is the leverage of observation $i$. Thus, residuals at high-leverage points are less variable than those at other points.
 
-When the model is misspecified, the residuals follow the **actual residual distribution** $P$. Unlike $Q$, this distribution need not be Gaussian, centred at zero, or have covariance $\sigma^2\boldsymbol R$. Like $Q$, it is supported on the column space of $\boldsymbol R$ and is therefore degenerate in $\mathbb{R}^n$.
+When the model is misspecified, the residuals $\hat{\boldsymbol{e}} = \boldsymbol{R}\boldsymbol{y}$ follow the **actual residual distribution** $P$. Unlike $Q$, this distribution need not be Gaussian, centred at zero, or have covariance $\sigma^2\boldsymbol R$. Like $Q$, it is supported on the column space of $\boldsymbol R$ and is therefore degenerate in $\mathbb{R}^n$.
 
 Neither $Q$ nor $P$ admits a density with respect to $n$-dimensional Lebesgue measure, so they cannot be compared directly using a density-based divergence. We therefore map each joint distribution to the product of its coordinatewise marginal distributions. For a distribution $F$ on $\mathbb{R}^n$, let $F_i$ denote its $i$-th marginal distribution and define
 
@@ -294,6 +294,10 @@ With $\boldsymbol{S} = \operatorname{diag}(\sigma^2\boldsymbol{R})$ for $\mathca
 D_{KL}\left(\mathcal{M}(P) \,\|\, \mathcal{M}(Q)\right) = \frac{1}{2}\left(\log|\boldsymbol{S}| - \log|\boldsymbol{W}| - n + \operatorname{tr}\left(\boldsymbol{S}^{-1}\boldsymbol{W}\right) + \boldsymbol{\mu}_z^\top \boldsymbol{S}^{-1}\boldsymbol{\mu}_z\right).
 \end{equation}
 
+<!-- DC TODO
+So the stated $\sigma^2$ matches the fitted model's estimate only under heteroskedasticity-type misspecification, not omitted-variable misspecification. The definition may well be the intended one (a cleaner reference), but the justifying phrase is slightly off; one for Patrick to confirm.
+-->
+
 Within this Gaussian misspecification, Equation \ref{eq:kl-gauss} is exact for the two distributions being compared. Its only approximation is the one carried by $\mathcal{M}$, which replaces the joint dependence between residuals with independence.
 
 Equation \ref{eq:kl-gauss} is available only when $P$ is Gaussian and its mean and covariance are known. Outside that family the marginal densities of $P$ do not in general admit a closed form, so Equation \ref{eq:kl-gauss} cannot be evaluated. The factorisation in Equation \ref{eq:kl-sum} still holds exactly, because it follows from the definition of $\mathcal{M}$, and each summand is the divergence of $p_i$ from $q_i$, where only $p_i$ lacks a closed form. We therefore evaluate the divergence using Monte Carlo simulation. Specifically, we generate $m$ independent responses $\{\boldsymbol{y}^{(j)}\}_{j=1}^m$ from the data generating process and obtain residual vectors $\boldsymbol{B}_j = \boldsymbol{R}\boldsymbol{y}^{(j)}$. For each coordinate $i$, we approximate the marginal density $p_i$ from the simulated values $\{B_{ij}\}_{j=1}^m$ using a Gaussian kernel density estimator with Silverman's rule of thumb [@silverman2018density], where $B_{ij}$ denotes the $i$-th component of $\boldsymbol{B}_j$. We then compute the Monte Carlo approximation to the KL divergence as
@@ -302,7 +306,7 @@ Equation \ref{eq:kl-gauss} is available only when $P$ is Gaussian and its mean a
 D_{KL} \approx \sum_{i=1}^n \frac{1}{m}\sum_{j=1}^m
 \log\frac{\hat{p}_i(B_{ij})}{q_i(B_{ij})},
 \end{equation}
-where $q_i$ is the Gaussian reference density with variance $\sigma^2 R_{ii}$, evaluated in closed form. 
+where $q_i$ is the Gaussian reference density with variance $\sigma^2 R_{ii}$, evaluated in closed form. When the errors are drawn from a discrete distribution, the marginals of $P$ have no Lebesgue density and the divergence of $p_i$ from $q_i$ is not strictly defined; in that case the kernel density estimate $\hat{p}_i$ smooths the marginal, and Equation \ref{eq:kl-mc} is taken as the definition of the divergence. 
 
 <!--
 Because Equation \ref{eq:kl-sum} is a sum of $n$ terms of comparable size when a violation affects most observations, $D_{KL}$ grows roughly in proportion to $n$ and $D$ like $\log n$. Raising the sample size from 50 to 500 multiplies $D_{KL}$ by about ten and adds about $\log 10 \approx 2.3$ to $D$. The growth matches what the plot shows, up to a point. A violation drawn from a larger sample produces a clearer pattern, because the shape is no longer buried in sampling noise, and $D$ records the larger visible difference. The same violation at small $n$ is partly obscured and scores lower. The gain does not continue indefinitely, since the points begin to overplot as $n$ grows, and once the cloud is dense enough the pattern is obscured rather than revealed. Over the range used here the overlap stays moderate and the pattern remains legible. For this reason $D$ is not divided by $n$. The sample size is among the auxiliary inputs of the model, Section \ref{sec-input-output}, so that a value of $D$ can be read against the sample size that produced it.
